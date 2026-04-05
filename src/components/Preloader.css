@@ -1,0 +1,65 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 400ms ease, transform 400ms ease;
+}
+
+.preloader.exit {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.05);
+}
+
+.preloader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.preloader-initials {
+  display: flex;
+  gap: 4px;
+}
+
+.initial {
+  font-family: var(--font-display);
+  font-size: 72px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: initialIn 500ms var(--transition) forwards;
+}
+
+@keyframes initialIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.preloader-bar {
+  width: 120px;
+  height: 2px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.preloader-progress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  border-radius: 2px;
+  animation: barFill 1.2s var(--transition) forwards;
+}
+
+@keyframes barFill {
+  from { width: 0; }
+  to { width: 100%; }
+}

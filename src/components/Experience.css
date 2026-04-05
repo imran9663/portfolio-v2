@@ -1,0 +1,200 @@
+.timeline {
+  position: relative;
+  padding: 20px 0;
+}
+
+.timeline-spine {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--cyan), var(--violet), transparent);
+  opacity: 0.4;
+}
+
+.tl-item {
+  display: flex;
+  width: 50%;
+  padding-bottom: 48px;
+  opacity: 0;
+  transform: scale(0.95) translateY(20px);
+  transition: opacity 500ms var(--transition), transform 500ms var(--transition);
+  position: relative;
+}
+
+.tl-item.visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.tl-item.left {
+  padding-right: 56px;
+  justify-content: flex-end;
+}
+
+.tl-item.right {
+  padding-left: 56px;
+  margin-left: 50%;
+}
+
+/* ── Dot ── */
+.tl-dot {
+  position: absolute;
+  top: 24px;
+  z-index: 2;
+}
+
+.tl-item.left .tl-dot { right: -8px; }
+.tl-item.right .tl-dot { left: -8px; }
+
+.dot-active,
+.dot-past,
+.dot-edu {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+}
+
+.dot-active {
+  background: var(--cyan);
+  box-shadow: 0 0 15px var(--cyan);
+  animation: dotPulse 2s infinite;
+}
+
+.dot-past {
+  background: var(--violet);
+  box-shadow: 0 0 10px rgba(123, 47, 255, 0.5);
+}
+
+.dot-edu {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+@keyframes dotPulse {
+  0%, 100% { box-shadow: 0 0 10px var(--cyan); }
+  50% { box-shadow: 0 0 25px var(--cyan), 0 0 40px rgba(0, 245, 255, 0.3); }
+}
+
+/* ── Card ── */
+.tl-card {
+  padding: 28px;
+  max-width: 460px;
+  width: 100%;
+}
+
+.tl-card:hover {
+  border-color: rgba(0, 245, 255, 0.25) !important;
+}
+
+.tl-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.tl-company-badge {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--cyan-dim), var(--violet-dim));
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--cyan);
+  flex-shrink: 0;
+}
+
+.tl-edu-badge {
+  font-size: 20px;
+}
+
+.tl-company {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tl-role {
+  font-size: 13px;
+  color: var(--cyan);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.tl-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.tl-sep { opacity: 0.4; }
+
+.tl-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tl-bullets li {
+  font-size: 13.5px;
+  color: var(--text-dim);
+  padding-left: 16px;
+  position: relative;
+  line-height: 1.55;
+}
+
+.tl-bullets li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--cyan);
+  font-size: 10px;
+  top: 3px;
+}
+
+.tl-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tl-edu .tl-bullets { display: none; }
+.tl-edu .tl-tags { display: none; }
+
+@media (max-width: 768px) {
+  .timeline-spine {
+    left: 20px;
+  }
+  .tl-item.left,
+  .tl-item.right {
+    width: 100%;
+    margin-left: 0;
+    padding-left: 52px;
+    padding-right: 0;
+    justify-content: flex-start;
+  }
+  .tl-item.left .tl-dot,
+  .tl-item.right .tl-dot {
+    left: 12px;
+    right: auto;
+  }
+  .tl-card {
+    max-width: 100%;
+  }
+}
